@@ -59,16 +59,7 @@ Override the test account with `TEST_USER_EMAIL` and `TEST_USER_PASSWORD` in `Ba
 
 ## API
 
-Ticket routes require `Authorization: Bearer <token>`. Login tokens expire after eight hours.
-
-| Method | Endpoint | Purpose |
-| --- | --- | --- |
-| `POST` | `/api/auth/login` | Authenticate and return a JWT |
-| `GET` | `/api/tickets` | List the signed-in user's tickets |
-| `POST` | `/api/tickets` | Create a ticket (status defaults to Open) |
-| `GET` | `/api/tickets/:id` | Get a ticket owned by the signed-in user |
-| `PUT` | `/api/tickets/:id/status` | Change status to Open, In Progress, or Resolved |
-| `DELETE` | `/api/tickets/:id` | Delete a ticket owned by the signed-in user |
+See the [API reference](docs/API.md) for authentication, request and response examples, validation rules, and error responses.
 
 ## Project layout
 
