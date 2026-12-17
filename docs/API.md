@@ -47,6 +47,38 @@ Authorization: Bearer <token>
 
 Ticket records are scoped to the authenticated user. A user cannot read, update, or delete another user's tickets.
 
+## cURL examples (Windows Command Prompt)
+
+Run these commands in Command Prompt (`cmd.exe`) while the API is running locally. `curl.exe` is included with current Windows versions. First log in:
+
+```cmd
+curl.exe -X POST http://localhost:3000/api/auth/login -H "Content-Type: application/json" -d "{\"email\":\"demo@supportdesk.com\",\"password\":\"Demo123!\"}"
+```
+
+Copy the `token` value from the response and set it in the current Command Prompt window:
+
+```cmd
+set "TOKEN=paste-token-here"
+```
+
+Use the token to list tickets or create a ticket:
+
+```cmd
+curl.exe http://localhost:3000/api/tickets -H "Authorization: Bearer %TOKEN%"
+curl.exe -X POST http://localhost:3000/api/tickets -H "Authorization: Bearer %TOKEN%" -H "Content-Type: application/json" -d "{\"customerName\":\"Alex Customer\",\"customerEmail\":\"alex@example.com\",\"subject\":\"Unable to sign in\",\"description\":\"The password reset link is not working.\",\"priority\":\"High\"}"
+```
+
+Copy a ticket's `_id` from the create/list response and set it before getting, changing the status, or deleting that ticket:
+
+```cmd
+set "TICKET_ID=paste-ticket-id-here"
+curl.exe http://localhost:3000/api/tickets/%TICKET_ID% -H "Authorization: Bearer %TOKEN%"
+curl.exe -X PUT http://localhost:3000/api/tickets/%TICKET_ID%/status -H "Authorization: Bearer %TOKEN%" -H "Content-Type: application/json" -d "{\"status\":\"In Progress\"}"
+curl.exe -X DELETE http://localhost:3000/api/tickets/%TICKET_ID% -H "Authorization: Bearer %TOKEN%"
+```
+
+The login token expires after eight hours. If a command prompt prints an error instead of JSON, check that the API is running and that the method, URL, token, and JSON body match the examples.
+
 ## Endpoints
 
 ### Log in
