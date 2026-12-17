@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title description">
+  <title id="title">Support Ticket Management System MongoDB schema</title>
+  <desc id="description">Users own many tickets. The users collection is joined to tickets by users._id and tickets.owner.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172033; }
+      .title { font-size: 30px; font-weight: 700; }
+      .subtitle { font-size: 16px; fill: #526078; }
+      .header { font-size: 20px; font-weight: 700; fill: #ffffff; }
+      .field { font-size: 16px; }
+      .meta { font-size: 13px; fill: #526078; }
+      .relation { font-size: 16px; font-weight: 700; fill: #263b63; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+      .row { stroke: #e2e8f0; stroke-width: 1; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5271a5" />
+    </marker>
+  </defs>
+
+  <rect width="1200" height="700" fill="#f5f7fb" />
+  <text class="title" x="60" y="58">MongoDB database schema</text>
+  <text class="subtitle" x="60" y="88">Support Ticket Management System · Mongoose collections and ownership reference</text>
+
+  <g transform="translate(60 145)">
+    <rect class="card" width="420" height="390" rx="12" />
+    <path d="M12 0 H408 Q420 0 420 12 V56 H0 V12 Q0 0 12 0" fill="#315b9a" />
+    <text class="header" x="22" y="36">users</text>
+    <text class="meta" x="395" y="35" text-anchor="end">User model</text>
+    <text class="field" x="22" y="92"><tspan font-weight="700">_id</tspan><tspan> · ObjectId · primary key</tspan></text>
+    <line class="row" x1="20" y1="108" x2="400" y2="108" />
+    <text class="field" x="22" y="140"><tspan font-weight="700">email</tspan><tspan> · String · required · unique</tspan></text>
+    <text class="meta" x="22" y="162">Trimmed, lowercase, maximum 254 characters</text>
+    <line class="row" x1="20" y1="178" x2="400" y2="178" />
+    <text class="field" x="22" y="210"><tspan font-weight="700">passwordHash</tspan><tspan> · String · required</tspan></text>
+    <text class="meta" x="22" y="232">Excluded from query results by default</text>
+    <line class="row" x1="20" y1="248" x2="400" y2="248" />
+    <text class="field" x="22" y="280"><tspan font-weight="700">createdAt</tspan><tspan> · Date · automatic</tspan></text>
+    <text class="field" x="22" y="312"><tspan font-weight="700">updatedAt</tspan><tspan> · Date · automatic</tspan></text>
+    <text class="meta" x="22" y="365">Timestamps are enabled on the Mongoose schema.</text>
+  </g>
+
+  <g transform="translate(720 145)">
+    <rect class="card" width="420" height="480" rx="12" />
+    <path d="M12 0 H408 Q420 0 420 12 V56 H0 V12 Q0 0 12 0" fill="#16816f" />
+    <text class="header" x="22" y="36">tickets</text>
+    <text class="meta" x="395" y="35" text-anchor="end" fill="#eafffb">Ticket model</text>
+    <text class="field" x="22" y="92"><tspan font-weight="700">_id</tspan><tspan> · ObjectId · primary key</tspan></text>
+    <line class="row" x1="20" y1="108" x2="400" y2="108" />
+    <text class="field" x="22" y="140"><tspan font-weight="700">customerName</tspan><tspan> · String · required · max 100</tspan></text>
+    <text class="field" x="22" y="172"><tspan font-weight="700">customerEmail</tspan><tspan> · String · required · max 254</tspan></text>
+    <text class="field" x="22" y="204"><tspan font-weight="700">subject</tspan><tspan> · String · required · max 160</tspan></text>
+    <text class="field" x="22" y="236"><tspan font-weight="700">description</tspan><tspan> · String · required · max 5000</tspan></text>
+    <line class="row" x1="20" y1="252" x2="400" y2="252" />
+    <text class="field" x="22" y="284"><tspan font-weight="700">priority</tspan><tspan> · Low | Medium | High</tspan></text>
+    <text class="meta" x="22" y="306">Default: Medium</text>
+    <text class="field" x="22" y="338"><tspan font-weight="700">status</tspan><tspan> · Open | In Progress | Resolved</tspan></text>
+    <text class="meta" x="22" y="360">Default: Open</text>
+    <line class="row" x1="20" y1="376" x2="400" y2="376" />
+    <text class="field" x="22" y="408"><tspan font-weight="700">owner</tspan><tspan> · ObjectId · required · indexed</tspan></text>
+    <text class="meta" x="22" y="430">Reference to users._id</text>
+    <text class="meta" x="22" y="460">Also includes createdAt, updatedAt, and __v.</text>
+  </g>
+
+  <path d="M480 335 H700" fill="none" stroke="#5271a5" stroke-width="3" marker-end="url(#arrow)" />
+  <text class="relation" x="590" y="310" text-anchor="middle">one user owns many tickets</text>
+  <text class="meta" x="590" y="365" text-anchor="middle">users._id → tickets.owner</text>
+
+  <text class="meta" x="60" y="670">Collections are created and managed by Mongoose when documents are written.</text>
+</svg>

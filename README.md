@@ -8,37 +8,34 @@ A MERN support-ticket dashboard with JWT sign-in, MongoDB persistence, and ticke
 - npm
 - MongoDB running locally, or a MongoDB connection URI
 
-## Setup
+## Run from VS Code (Windows)
 
-### 1. Configure and start the API
+Install Node.js/npm and make sure MongoDB is running locally, or have a MongoDB connection URI ready. Open the repository root folder (`Support-Ticket-Management-System`) in VS Code. Open the integrated terminal with **Terminal → New Terminal** (or `` Ctrl+Shift+` ``). The commands below use PowerShell, VS Code's usual Windows terminal.
 
-In PowerShell:
+### Configure and start the backend
+
+In the first VS Code terminal:
 
 ```powershell
 cd Backend
 Copy-Item .env.example .env
 ```
 
-Edit `Backend/.env` if needed. Set `MONGODB_URI` to your MongoDB connection string. Before starting the API, replace `JWT_SECRET` with a private random value (at least 32 characters); the API needs it to sign login tokens. The example uses a local MongoDB database at `mongodb://127.0.0.1:27017/support-ticket-management`. Seeding the test account requires MongoDB but does not require `JWT_SECRET`.
+Open `Backend/.env` in VS Code. Set `MONGODB_URI` to your MongoDB URI and replace the example `JWT_SECRET` with a private random value of at least 32 characters. Do not commit `.env`; it contains local configuration and secrets.
 
-Install dependencies and create the test account:
+Install backend dependencies, create the demo account once, then start the API:
 
 ```powershell
 npm install
 npm run seed
-```
-
-Start the backend API:
-
-```powershell
 npm start
 ```
 
-The API listens on `http://localhost:3000`. To use another frontend origin, update `FRONTEND_URL` in `Backend/.env`.
+Keep this terminal open. The API listens at `http://localhost:3000`. The default database URI uses a local MongoDB database named `support-ticket-management`.
 
-### 2. Start the frontend
+### Start the frontend
 
-Open another PowerShell terminal:
+Create a second VS Code terminal using **Terminal → New Terminal**. Make sure its current directory is the repository root (the folder containing `Backend` and `Frontend`); if the prompt is still inside `Backend`, run `cd ..` first. Then run:
 
 ```powershell
 cd Frontend\Support-Ticket-Management-System
@@ -46,7 +43,7 @@ npm install
 npm run dev
 ```
 
-Open the Vite URL shown in the terminal (normally `http://localhost:5173`). In development, Vite forwards `/api` requests to the backend at `http://localhost:3000`.
+Open the Vite URL printed in the terminal (normally `http://localhost:5173`). Keep both terminals running. In development, Vite forwards `/api` requests to the backend at `http://localhost:3000`.
 
 ## Test login
 
@@ -60,6 +57,12 @@ Override the test account with `TEST_USER_EMAIL` and `TEST_USER_PASSWORD` in `Ba
 ## API
 
 See the [API reference](docs/API.md) for authentication, request and response examples, validation rules, and error responses.
+
+## Database schema
+
+The separate [MongoDB schema diagram](docs/database-schema.svg) shows the `users` and `tickets` collections and their ownership relationship.
+
+![MongoDB database schema](docs/database-schema.svg)
 
 ## Project layout
 
