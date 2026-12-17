@@ -19,7 +19,7 @@ cd Backend
 Copy-Item .env.example .env
 ```
 
-Edit `Backend/.env` if needed. Set `MONGODB_URI` to your MongoDB connection string and replace `JWT_SECRET` with a private random value (at least 32 characters). The example uses a local MongoDB database at `mongodb://127.0.0.1:27017/support-ticket-management`.
+Edit `Backend/.env` if needed. Set `MONGODB_URI` to your MongoDB connection string. Before starting the API, replace `JWT_SECRET` with a private random value (at least 32 characters); the API needs it to sign login tokens. The example uses a local MongoDB database at `mongodb://127.0.0.1:27017/support-ticket-management`. Seeding the test account requires MongoDB but does not require `JWT_SECRET`.
 
 Install dependencies and create the test account:
 

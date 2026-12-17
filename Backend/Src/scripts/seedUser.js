@@ -4,10 +4,6 @@ const connectDatabase = require('../config/database');
 const User = require('../models/User');
 
 async function seedTestUser() {
-  if (!process.env.JWT_SECRET) {
-    throw new Error('JWT_SECRET is not configured. Add it to Backend/.env.');
-  }
-
   await connectDatabase();
   const email = (process.env.TEST_USER_EMAIL || 'demo@supportdesk.com').trim().toLowerCase();
   const password = process.env.TEST_USER_PASSWORD || 'Demo123!';

@@ -12,7 +12,7 @@ http://localhost:3000
 
 All routes are prefixed with `/api`. The frontend development server normally runs at `http://localhost:5173` and proxies `/api` requests to the backend; in Postman, send requests directly to the backend URL on port `3000`. If `PORT` is changed or the API is deployed, replace the base URL accordingly.
 
-The backend requires MongoDB and a configured `JWT_SECRET`. To create the default local test account, configure `Backend/.env`, then run `npm run seed` from `Backend`:
+The backend API requires MongoDB and a configured `JWT_SECRET` to sign login tokens. To create the default local test account, configure `MONGODB_URI` in `Backend/.env` and run `npm run seed` from `Backend` (seeding does not require `JWT_SECRET`):
 
 ```text
 Email: demo@supportdesk.com
